@@ -1,0 +1,13 @@
+diff --git a/apps/fieldcraft/src/update.rs b/apps/fieldcraft/src/update.rs
+index 9ee8128..5b64df7 100644
+--- a/apps/fieldcraft/src/update.rs
++++ b/apps/fieldcraft/src/update.rs
+@@ -22,7 +22,7 @@ pub fn host(ctx: egui::Context, automation: bool) -> UpdateHost {
+     log::info!("updates: {}", here.describe());
+     stage::clean_stale(&here);
+     let env = |k: &str| std::env::var_os(k).is_some_and(|v| !v.is_empty());
+-    let automatic = env(fieldcraft_update::HOST_ENV) || !(automation || env("CI"));
++    let automatic = option_env!("FIELDCRAFT_UPDATES_MANAGED_EXTERNALLY").is_none() && (env(fieldcraft_update::HOST_ENV) || !(automation || env("CI")));
+     let (tx, events) = mpsc::channel::<Event>();
+     let unsupported = here.unsupported();
+     let start = move |job: Job| {

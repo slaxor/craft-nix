@@ -64,6 +64,24 @@
         "type": "github"
       }
     },
+    "fieldcraft": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1795123489,
+        "narHash": "sha256-ozT8AlMjhB+mdP5V+DYUFT13X+LnJhtFRBj4s3FkCu0=",
+        "owner": "tangency-labs",
+        "repo": "fieldcraft",
+        "rev": "a6d29ed54b7587ed7e7a566a4b9a61e7104cd880",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tangency-labs",
+        "repo": "fieldcraft",
+        "type": "github"
+      }
+    },
     "figcraft-src": {
       "flake": false,
       "locked": {
@@ -146,11 +164,43 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1793876309,
+        "narHash": "sha256-Wojg9lIH/hDH91iDVH2/EPw8oDSpxjxhXONbU1yf4Zg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1794537146,
         "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1791594108,
+        "narHash": "sha256-XK4KceonkwD8LuMAt/vNrz982mXJM5jeHAxMwsUXXAQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "6510408d147d8c5e6d76043e899e9251756f6a75",
         "type": "github"
       },
       "original": {
@@ -198,15 +248,17 @@
         "deckcraft-src": "deckcraft-src",
         "designcraft-src": "designcraft-src",
         "effectcraft-src": "effectcraft-src",
+        "fieldcraft": "fieldcraft",
         "figcraft-src": "figcraft-src",
         "filmcraft-src": "filmcraft-src",
         "gridcraft-src": "gridcraft-src",
         "lightcraft-src": "lightcraft-src",
         "materialcraft-src": "materialcraft-src",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "pdfcraft-src": "pdfcraft-src",
         "photocraft-src": "photocraft-src",
         "rust-overlay": "rust-overlay",
+        "solidcraft": "solidcraft",
         "soundcraft-src": "soundcraft-src",
         "texturecraft-src": "texturecraft-src",
         "vectorcraft-src": "vectorcraft-src",
@@ -230,6 +282,24 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "solidcraft": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1795261712,
+        "narHash": "sha256-AGFTzI75IsHx/Fr294SMKBm6h8auaH7GY8avXRl8EPA=",
+        "owner": "tangency-labs",
+        "repo": "solidcraft",
+        "rev": "3eca9965c7dfc961b076ad9c2f23c909d712704c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tangency-labs",
+        "repo": "solidcraft",
         "type": "github"
       }
     },

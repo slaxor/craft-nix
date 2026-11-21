@@ -2,7 +2,8 @@
   self,
   app,
   displayName,
-  src,
+  desktopId,
+  desktopDir,
 }:
 
 {
@@ -15,11 +16,9 @@
 let
   cfg = config.programs.${app};
 
-  desktopId = "ai.storyteller.${app}.desktop";
-
   supportedMimeTypes =
     let
-      lines = lib.splitString "\n" (builtins.readFile "${src}/packaging/linux/${desktopId}");
+      lines = lib.splitString "\n" (builtins.readFile "${desktopDir}/${desktopId}");
       mimeLines = builtins.filter (m: m != null) (map (builtins.match "MimeType=(.*)") lines);
     in
     lib.concatMap (m: builtins.filter (t: t != "") (lib.splitString ";" (builtins.head m))) mimeLines;

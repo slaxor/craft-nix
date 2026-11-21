@@ -12,11 +12,11 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           name: slaxor
           skipPush: true
-      - run: "nix build --print-build-logs .#${{ matrix.app }} .#${{ matrix.app }}.unwrapped"
+      - run: "nix build --print-build-logs .#${{ matrix.app }}"
       - if: github.event_name != 'pull_request'
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: cachix push slaxor ./result ./result-1
+        run: cachix push slaxor ./result*
     strategy:
       fail-fast: false
       matrix:
@@ -26,12 +26,14 @@ jobs:
           - designcraft
           - effectcraft
           - figcraft
+          - fieldcraft
           - filmcraft
           - gridcraft
           - lightcraft
           - materialcraft
           - pdfcraft
           - photocraft
+          - solidcraft
           - soundcraft
           - texturecraft
           - vectorcraft

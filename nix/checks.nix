@@ -2,7 +2,7 @@
   pkgs,
   self,
   apps,
-  srcs,
+  desktops,
 }:
 
 let
@@ -44,9 +44,9 @@ let
   failedAssertions = config: map (a: a.message) (builtins.filter (a: !a.assertion) config.assertions);
 
   hmExpectations =
-    app: displayName:
+    app:
     let
-      desktopId = "ai.storyteller.${app}.desktop";
+      inherit (desktops.${app}) displayName desktopId desktopDir;
       disabled = configWith app { };
       installed = configWith app { enable = true; };
       mime = "${app}/does-not-exist";
@@ -67,12 +67,12 @@ let
         defaultFor = supported;
       };
       declaresTypes = lib.hasInfix "\nMimeType=" (
-        builtins.readFile "${srcs.${app}}/packaging/linux/${desktopId}"
+        builtins.readFile "${desktopDir}/${desktopId}"
       );
     in
     {
       "desktop entry ${desktopId} exists" =
-        builtins.pathExists "${srcs.${app}}/packaging/linux/${desktopId}";
+        builtins.pathExists "${desktopDir}/${desktopId}";
       "disabled installs nothing" = disabled.home.packages == [ ];
       "enable installs ${app}" = packageNames installed == [ app ];
       "enable alone leaves mimeapps alone" =
@@ -131,7 +131,30 @@ let
     assert lib.assertMsg (failed == [ ]) "${name}: failed: ${lib.concatStringsSep ", " failed}";
     pkgs.runCommand "${name}-check" { } "touch $out";
 in
-lib.concatMapAttrs (app: spec: {
-  "hm-${app}" = checkThat "hm-${app}" (hmExpectations app spec.displayName);
-  "package-${app}" = checkThat "package-${app}" (packageExpectations app spec);
-}) apps
+{
+  package-solidcraft = checkThat "package-solidcraft" (
+    let
+      package = self.packages.${system}.solidcraft;
+    in
+    {
+      "is upstream's build, unmodified (its brand licence)" = (package.patches or [ ]) == [ ];
+      "has no SOLIDCRAFT_VERSION, so it never checks for updates" = !(package ? SOLIDCRAFT_VERSION);
+    }
+  );
+  package-fieldcraft = checkThat "package-fieldcraft" (
+    let
+      package = self.packages.${system}.fieldcraft;
+    in
+    {
+      "carries the update patch" =
+        lib.last (map baseNameOf package.patches) == "fieldcraft-updates-managed-externally.patch";
+      "built with FIELDCRAFT_UPDATES_MANAGED_EXTERNALLY" =
+        (package.FIELDCRAFT_UPDATES_MANAGED_EXTERNALLY or null) == "1";
+      "has no FIELDCRAFT_POSTHOG_KEY, so it sends no usage data" = !(package ? FIELDCRAFT_POSTHOG_KEY);
+    }
+  );
+}
+// lib.mapAttrs' (app: _: lib.nameValuePair "hm-${app}" (checkThat "hm-${app}" (hmExpectations app))) desktops
+// lib.mapAttrs' (
+  app: spec: lib.nameValuePair "package-${app}" (checkThat "package-${app}" (packageExpectations app spec))
+) apps

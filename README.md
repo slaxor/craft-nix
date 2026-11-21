@@ -24,6 +24,8 @@ input, and the apps never check for updates themselves, because updates come fro
 | [effectcraft](https://github.com/storytold/effectcraft) | Motion graphics and visual effects compositor |
 | [materialcraft](https://github.com/storytold/materialcraft) | Design procedural PBR materials with node graphs |
 | [texturecraft](https://github.com/storytold/texturecraft) | Paint PBR textures directly on 3D meshes |
+| [solidcraft](https://github.com/tangency-labs/solidcraft) | Parametric 3D CAD |
+| [fieldcraft](https://github.com/tangency-labs/fieldcraft) | Finite element analysis (CAE) for SolidCraft parts |
 
 GitHub Actions builds every app for both systems on each push to `master` and puts the results in a
 binary cache, so a machine using this flake downloads them instead of compiling (see
@@ -201,12 +203,33 @@ downloaded only when asked for and checked against their SHA-256. The `reqwest`/
 WordCraft's and GridCraft's `Cargo.lock` come from the Windows printing crate and aren't built on
 Linux.
 
+### SolidCraft and FieldCraft
+
+These two come from [Tangency Labs](https://github.com/tangency-labs), not storytold, and ship their
+own `flake.nix`. craft-nix uses those packages (each with its own locked nixpkgs and nixpkgs' Rust)
+instead of building them itself, and adds only the Home Manager module, the cache and two decisions:
+
+- **SolidCraft** is upstream's build, unchanged. It checks for updates only in release builds
+  (`SOLIDCRAFT_VERSION` set by their release workflow); the flake's build is a development build to
+  it, so it never checks. It stays unpatched on purpose: SolidCraft's brand licence
+  (`LICENSE-BRAND`) asks for permission before a modified build is passed on under its name, and
+  the binary cache passes builds on.
+- **FieldCraft** checks GitHub at start, at most daily. One line
+  (`patches/fieldcraft-updates-managed-externally.patch`) turns that off when built with
+  `FIELDCRAFT_UPDATES_MANAGED_EXTERNALLY`; **Help › Check for Updates** still asks when chosen. Its
+  anonymous usage statistics need a PostHog key only upstream's release workflow has, so this build
+  sends none.
+
+Both bring a localhost-only control port and an MCP server for AI agents (`<app>-cli mcp`), started
+only when asked for.
+
 ## Not packaged
 
 - **anicraft:** early alpha, no Linux packaging yet.
 - **artcraft:** a different stack (Tauri and WebKitGTK).
 - **craft-launcher:** installs and updates the apps itself, which is Nix's job here.
 - **craft-anything:** built around AI providers and downloads.
+- **pcbcraft** (Tangency Labs): no Linux packaging yet (no desktop entry or icons), version 0.1.
 
 The printcraft and drawcraft repositories are the old names of pdfcraft and vectorcraft.
 

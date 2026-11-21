@@ -43,6 +43,8 @@
       url = "github:storytold/deckcraft";
       flake = false;
     };
+    solidcraft.url = "github:tangency-labs/solidcraft";
+    fieldcraft.url = "github:tangency-labs/fieldcraft";
     cadcraft-src = {
       url = "github:storytold/cadcraft";
       flake = false;
@@ -79,8 +81,18 @@
     let
       inherit (nixpkgs) lib;
 
-      appNames = builtins.attrNames (import ./nix/apps.nix null);
+      craftApps = import ./nix/apps.nix null;
+      upstreamApps = import ./nix/upstream-apps.nix inputs;
+      appNames = builtins.attrNames craftApps;
       srcs = lib.genAttrs appNames (app: inputs."${app}-src");
+
+      desktops =
+        lib.genAttrs appNames (app: {
+          inherit (craftApps.${app}) displayName;
+          desktopId = "ai.storyteller.${app}.desktop";
+          desktopDir = "${srcs.${app}}/packaging/linux";
+        })
+        // lib.mapAttrs (_: u: { inherit (u) displayName desktopId desktopDir; }) upstreamApps;
 
       systems = [
         "x86_64-linux"
@@ -122,23 +134,20 @@
                 }
               );
         in
-        builtins.mapAttrs build (import ./nix/apps.nix p);
+        builtins.mapAttrs build (import ./nix/apps.nix p)
+        // lib.mapAttrs (_: u: u.package p.stdenv.hostPlatform.system) upstreamApps;
 
       moduleFor =
         app:
-        import ./nix/hm-module.nix {
-          inherit self app;
-          displayName = (import ./nix/apps.nix null).${app}.displayName;
-          src = srcs.${app};
-        };
+        import ./nix/hm-module.nix ({ inherit self app; } // desktops.${app});
     in
     {
       packages = forAllSystems packagesFor;
 
       overlays.default = final: _prev: packagesFor (final.extend rust-overlay.overlays.default);
 
-      homeModules = lib.genAttrs appNames moduleFor // {
-        default.imports = map moduleFor appNames;
+      homeModules = lib.mapAttrs (app: _: moduleFor app) desktops // {
+        default.imports = map moduleFor (builtins.attrNames desktops);
       };
 
       devShells = forAllSystems (pkgs: {
@@ -175,7 +184,7 @@
       checks = forAllSystems (
         pkgs:
         import ./nix/checks.nix {
-          inherit pkgs self srcs;
+          inherit pkgs self desktops;
           apps = import ./nix/apps.nix pkgs;
         }
       );
