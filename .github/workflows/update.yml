@@ -1,0 +1,48 @@
+name: update
+
+"on":
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix flake update $(nix eval --raw .#lib.srcInputs)
+      - id: commit
+        run: |
+          if git diff --quiet flake.lock; then
+            echo "nothing upstream changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update apps" flake.lock
+          git push --force origin HEAD:refs/heads/update
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: lock
+    if: needs.lock.outputs.sha != ''
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ needs.lock.outputs.sha }}
+    secrets: inherit
+
+  publish:
+    needs: [lock, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.lock.outputs.sha }}
+          fetch-depth: 0
+      - run: git push origin HEAD:master

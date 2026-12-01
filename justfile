@@ -1,5 +1,5 @@
 update-apps:
-    nix flake update pdfcraft-src vectorcraft-src photocraft-src lightcraft-src soundcraft-src designcraft-src figcraft-src filmcraft-src deckcraft-src cadcraft-src wordcraft-src gridcraft-src effectcraft-src materialcraft-src texturecraft-src
+    nix flake update $(nix eval --raw .#lib.srcInputs)
     nix flake check
 
 update-app app:
@@ -11,6 +11,3 @@ update-base:
 check:
     nix flake check
 
-# prints the "got:" hash for nix/cargo-vendor-hashes.nix
-vendor-hash app:
-    nix build --no-link .#{{ app }}.unwrapped.cargoDeps

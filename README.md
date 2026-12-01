@@ -236,10 +236,18 @@ The printcraft and drawcraft repositories are the old names of pdfcraft and vect
 
 ## Maintaining
 
-The recipes in the `justfile` keep updates deliberate, since every updated input means a rebuild:
+**Updates run by themselves.** The `update` workflow runs every four hours (or
+`gh workflow run update.yml`): it updates every `*-src` input, commits the new `flake.lock` to the
+`update` branch, builds every app into the cache, and only when all of them built moves `master`
+there. So `master` only ever points at a `flake.lock` whose apps are in the cache: a machine runs
+`nix flake update craft-nix` whenever it likes and downloads instead of compiling. When an update
+breaks a build (a patch no longer applies, say), `master` stays where it was and the failed run
+shows why.
+
+By hand, the recipes in the `justfile`:
 
 ```sh
-just update-apps          # all *-src inputs, then nix flake check
+just update-apps          # all *-src inputs (the flake's lib.srcInputs), then nix flake check
 just update-app pdfcraft  # one app
 just update-base          # nixpkgs and rust-overlay: rebuilds every app
 just check                # nix flake check
@@ -267,13 +275,11 @@ PHOTOCRAFT_UPDATES_MANAGED_EXTERNALLY=1 cargo check -p photocraft
 git diff > ../craft-nix/patches/photocraft-updates-managed-externally.patch
 ```
 
-**A crate locked twice:** `Cargo.lock` sometimes holds one crate at the same version from two git
-revisions (craft-libs pinned twice, say). nixpkgs' `importCargoLock` can't vendor that ("ln: failed
-to create symbolic link … Permission denied"), so such an app is vendored with `fetchCargoVendor`
-instead, which needs a hash per `Cargo.lock`. `nix flake check` names the app; `just vendor-hash <app>`
-fails with the hash to add to `nix/cargo-vendor-hashes.nix` under the key it shows
-(`<app>-<first 12 hex digits of the lock's SHA-256>`). The key changes with every new `Cargo.lock`,
-so a stale hash can't be reused.
+**Vendoring** needs no hashes either. `nix/vendor-cargo-lock.nix` reads `Cargo.lock`, fetches
+registry crates by the checksums in it and git crates with `builtins.fetchGit` at the locked commit,
+and gives every git source its own vendor directory. That last part matters: a lock can hold one
+crate at the same version from several git revisions (craft-libs pinned twice), which nixpkgs'
+`importCargoLock` can't put into one directory.
 
 **craft-i18n and craft-fonts** need no upkeep: both are fetched with `builtins.fetchGit` at the
 revision the app pins (`craft-i18n.rev`, `craft-fonts-ref` in `release.yml`). A git revision already

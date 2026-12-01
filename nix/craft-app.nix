@@ -1,5 +1,6 @@
 {
   lib,
+  runCommand,
   writeText,
   stdenvNoCC,
   patchelf,
@@ -37,27 +38,10 @@ let
   lock = lib.importTOML lockFile;
   unusedPatches = map (p: p.name) (lock.patch.unused or [ ]);
 
-  lockedTwice = lib.any (copies: builtins.length copies > 1) (
-    builtins.attrValues (builtins.groupBy (p: "${p.name}@${p.version}") lock.package)
-  );
-  vendorKey = "${app}-${builtins.substring 0 12 (builtins.hashFile "sha256" lockFile)}";
-  vendorHashes = import ./cargo-vendor-hashes.nix;
-  vendoring =
-    if lockedTwice then
-      {
-        cargoDeps = rustPlatform.fetchCargoVendor {
-          name = vendorKey;
-          inherit src;
-          hash = vendorHashes.${vendorKey} or lib.fakeHash;
-        };
-      }
-    else
-      {
-        cargoLock = {
-          inherit lockFile;
-          allowBuiltinFetchGit = true;
-        };
-      };
+  cargoDeps = import ./vendor-cargo-lock.nix {
+    inherit lib runCommand;
+    inherit (rustPlatform) importCargoLock;
+  } lockFile;
   inherit (cargoToml.workspace.package) version;
 
   versionChoice = {
@@ -91,10 +75,9 @@ let
     platforms = lib.platforms.linux;
   };
 
-  unwrapped = rustPlatform.buildRustPackage (vendoring // {
+  unwrapped = rustPlatform.buildRustPackage {
     pname = "${app}-unwrapped";
-    inherit version src patches meta;
-    passthru.vendorKey = if lockedTwice then vendorKey else null;
+    inherit version src patches meta cargoDeps;
 
     nativeBuildInputs = [
       cmake
@@ -119,7 +102,7 @@ let
     doCheck = false;
 
     env = env // lib.optionalAttrs (patches != [ ]) { "${lib.toUpper app}_UPDATES_MANAGED_EXTERNALLY" = "1"; };
-  });
+  };
 in
 stdenvNoCC.mkDerivation {
   pname = app;

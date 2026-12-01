@@ -249,7 +249,6 @@
         "deckcraft-src": "deckcraft-src",
         "designcraft-src": "designcraft-src",
         "effectcraft-src": "effectcraft-src",
-        "fieldcraft": "fieldcraft",
         "figcraft-src": "figcraft-src",
         "filmcraft-src": "filmcraft-src",
         "gridcraft-src": "gridcraft-src",
@@ -259,17 +258,18 @@
         "pdfcraft-src": "pdfcraft-src",
         "photocraft-src": "photocraft-src",
         "rust-overlay": "rust-overlay_2",
-        "solidcraft": "solidcraft",
         "soundcraft-src": "soundcraft-src",
         "texturecraft-src": "texturecraft-src",
         "vectorcraft-src": "vectorcraft-src",
-        "wordcraft-src": "wordcraft-src"
+        "wordcraft-src": "wordcraft-src",
+        "solidcraft-src": "solidcraft",
+        "fieldcraft-src": "fieldcraft"
       }
     },
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
-          "fieldcraft",
+          "fieldcraft-src",
           "nixpkgs"
         ]
       },

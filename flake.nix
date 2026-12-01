@@ -43,8 +43,8 @@
       url = "github:storytold/deckcraft";
       flake = false;
     };
-    solidcraft.url = "github:tangency-labs/solidcraft";
-    fieldcraft.url = "github:tangency-labs/fieldcraft";
+    solidcraft-src.url = "github:tangency-labs/solidcraft";
+    fieldcraft-src.url = "github:tangency-labs/fieldcraft";
     cadcraft-src = {
       url = "github:storytold/cadcraft";
       flake = false;
@@ -143,6 +143,10 @@
     in
     {
       packages = forAllSystems packagesFor;
+
+      lib.srcInputs = lib.concatStringsSep " " (
+        builtins.filter (lib.hasSuffix "-src") (builtins.attrNames inputs)
+      );
 
       overlays.default = final: _prev: packagesFor (final.extend rust-overlay.overlays.default);
 
