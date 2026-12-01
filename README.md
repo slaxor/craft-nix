@@ -275,7 +275,6 @@ fails with the hash to add to `nix/cargo-vendor-hashes.nix` under the key it sho
 (`<app>-<first 12 hex digits of the lock's SHA-256>`). The key changes with every new `Cargo.lock`,
 so a stale hash can't be reused.
 
-**A hash mismatch for craft-i18n, or a new craft-fonts revision:** upstream moved the pinned
-revision (it is part of the fetch's name, so a stale hash fails instead of reusing old files). Add
-the revision to the table in `nix/craft-i18n.nix` or `nix/craft-fonts.nix` (the error names it),
-with `lib.fakeHash` first and then the hash the build reports.
+**craft-i18n and craft-fonts** need no upkeep: both are fetched with `builtins.fetchGit` at the
+revision the app pins (`craft-i18n.rev`, `craft-fonts-ref` in `release.yml`). A git revision already
+names its content, so there is no hash to add when upstream moves the pin.
