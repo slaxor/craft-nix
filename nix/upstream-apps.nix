@@ -16,6 +16,17 @@ inputs: {
       inputs.fieldcraft-src.packages.${system}.fieldcraft.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [ ../patches/fieldcraft-updates-managed-externally.patch ];
         FIELDCRAFT_UPDATES_MANAGED_EXTERNALLY = "1";
+        preBuild = (old.preBuild or "") + ''
+          vendor="$NIX_BUILD_TOP/cargo-vendor-dir"
+          chmod u+w "$vendor"
+          for crate in "$vendor"/solidcraft-*-[0-9]*; do
+            folder=$(basename "$crate" | sed -E 's/^solidcraft-//; s/-[0-9][^-]*$//')
+            mkdir -p "$vendor/$folder"
+            for entry in "$crate"/*; do
+              [ "''${entry##*/}" = Cargo.toml ] || ln -sfn "$entry" "$vendor/$folder/"
+            done
+          done
+        '';
       });
   };
 }

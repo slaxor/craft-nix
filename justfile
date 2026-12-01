@@ -11,3 +11,7 @@ update-base:
 check:
     nix flake check
 
+
+troublemakers:
+    git fetch -q origin
+    git log origin/master --format=%s --grep='^Hold back: ' | cut -d' ' -f3- | tr ' ' '\n' | sort | uniq -c | sort -rn

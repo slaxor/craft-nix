@@ -39,10 +39,43 @@ jobs:
 
   publish:
     needs: [lock, build]
+    if: always() && needs.build.outputs.apps != ''
     runs-on: ubuntu-latest
+    env:
+      APPS: ${{ needs.build.outputs.apps }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.lock.outputs.sha }}
           fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: built-*
+          path: built
+          merge-multiple: true
+      - uses: cachix/install-nix-action@v31
+      - id: hold
+        name: Hold back apps that failed to build
+        run: |
+          held=$(echo "$APPS" | jq -r '.[]' | while read -r app; do [ -e "built/$app" ] || echo "$app"; done | tr '\n' ' ')
+          held=${held% }
+          echo "held=$held" >> "$GITHUB_OUTPUT"
+          [ -z "$held" ] && exit 0
+          git show origin/master:flake.lock > "$RUNNER_TEMP/published.lock"
+          python3 ci/hold-back.py "$RUNNER_TEMP/published.lock" $(printf '%s-src ' $held)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Hold back: $held" flake.lock
+      - name: Every app is in the cache
+        run: |
+          for app in $(echo "$APPS" | jq -r '.[]'); do
+            nix path-info --store https://slaxor.cachix.org "$(nix eval --raw .#"$app".outPath)" > /dev/null
+          done
       - run: git push origin HEAD:master
+      - if: steps.hold.outputs.held != ''
+        name: Warn about held-back apps
+        run: |
+          echo "::warning title=Held back::${{ steps.hold.outputs.held }} failed to build and stay on their previous revision"
+          printf '### Held back\n\n%s failed to build and stay on their previous revision; everything else was updated.\n\nHow often each app was held back: `just troublemakers`\n' "${{ steps.hold.outputs.held }}" >> "$GITHUB_STEP_SUMMARY"
+          exit 1

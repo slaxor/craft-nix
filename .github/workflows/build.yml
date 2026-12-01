@@ -10,6 +10,9 @@ name: build
       ref:
         type: string
         required: true
+    outputs:
+      apps:
+        value: ${{ jobs.check.outputs.apps }}
 
 jobs:
   check:
@@ -49,3 +52,8 @@ jobs:
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: cachix push slaxor ./result*
+      - run: mkdir built && touch built/${{ matrix.app }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-${{ matrix.app }}
+          path: built

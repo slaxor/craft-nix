@@ -240,9 +240,12 @@ The printcraft and drawcraft repositories are the old names of pdfcraft and vect
 `gh workflow run update.yml`): it updates every `*-src` input, commits the new `flake.lock` to the
 `update` branch, builds every app into the cache, and only when all of them built moves `master`
 there. So `master` only ever points at a `flake.lock` whose apps are in the cache: a machine runs
-`nix flake update craft-nix` whenever it likes and downloads instead of compiling. When an update
-breaks a build (a patch no longer applies, say), `master` stays where it was and the failed run
-shows why.
+`nix flake update craft-nix` whenever it likes and downloads instead of compiling. When an update breaks
+an app's build, only that app stays behind: `ci/hold-back.py` puts its input (and everything below
+it) back to the revision `master` has, the rest moves on, and a last step checks that every app on
+the new `master` is in the cache before pushing. The run then ends red with a "Held back" warning,
+so GitHub mails you, and the commit on `master` says `Hold back: <apps>`. How often each app was held
+back: `just troublemakers`.
 
 By hand, the recipes in the `justfile`:
 
