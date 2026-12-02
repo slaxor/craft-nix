@@ -3,11 +3,11 @@
     "cadcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796143047,
-        "narHash": "sha256-qPhwQrcOEYzvH5cjaUKTZrndndv8tprS62xCQ2vDriw=",
+        "lastModified": 1796168082,
+        "narHash": "sha256-k2pggyO8R41zjmzAhhxMZdlmGuUgWT3UYJ8pGuJdqC0=",
         "owner": "storytold",
         "repo": "cadcraft",
-        "rev": "0f7940a9865148cd4ee314ff0117cf2a78e1ffed",
+        "rev": "5f751ee30d04b1b4857b08344b7bc11372c9fd3b",
         "type": "github"
       },
       "original": {
@@ -20,10 +20,10 @@
       "flake": false,
       "locked": {
         "lastModified": 1796114192,
-        "narHash": "sha256-Yt35xrJ0VLAwx6txW1JQ+ZZxjS9re3kTZhpSbzJVSSI=",
+        "narHash": "sha256-KTjZci1zViH0q/ZOC3jcDfM8iVUEgSesq0u7erXnyx0=",
         "owner": "storytold",
         "repo": "deckcraft",
-        "rev": "8413f81acd098a969d60ea4eae54dcb2f6dff2bd",
+        "rev": "e7b67fb029abd56fbf4af1d66af8646c84c36318",
         "type": "github"
       },
       "original": {
@@ -35,11 +35,11 @@
     "designcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796162031,
-        "narHash": "sha256-/SCK7cbz5tYnAt/ZwgfQ4EyKJr/bNF11vg2wOsYg0T0=",
+        "lastModified": 1796171337,
+        "narHash": "sha256-pSUMSxdh0Dou/2vwjM1N8CxYd1seUTY5wjP2kFUp45Y=",
         "owner": "storytold",
         "repo": "designcraft",
-        "rev": "06938f51615e8d726879b039253a2e4f2613e4ef",
+        "rev": "128e042feed23e93d2ad4f8c9d6bde496db2b63b",
         "type": "github"
       },
       "original": {
@@ -51,11 +51,11 @@
     "effectcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796121194,
-        "narHash": "sha256-vbqEyGsNDEbJoUsNbtTgCEY+DDwUuUQyz/9tpyrMa2g=",
+        "lastModified": 1796169337,
+        "narHash": "sha256-mJsEOLODcwJK6Tu6+afN+qaLSCedfiotiCtVzkOb8Do=",
         "owner": "storytold",
         "repo": "effectcraft",
-        "rev": "d4b2392f40ff6a2f254d04b41ed9b50eb31bed3d",
+        "rev": "a11548f9096fc4b557cb131b2b833e27ae871897",
         "type": "github"
       },
       "original": {
@@ -70,11 +70,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796163970,
-        "narHash": "sha256-zFDfqdCA5QIePIJ4pJca8n1oaibcRz/9ZRh8OyB/SYk=",
+        "lastModified": 1796192777,
+        "narHash": "sha256-rbMTFip6fUIfSoLVXQj7d2qlPDXGpdhTcRqiit5qFEQ=",
         "owner": "tangency-labs",
         "repo": "fieldcraft",
-        "rev": "d8e2a5f44d6ed1070d554706ed45a37cc4337239",
+        "rev": "3477145d4ae3c56e1225ddd57b3b0542191a6b2d",
         "type": "github"
       },
       "original": {
@@ -86,11 +86,11 @@
     "figcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796162921,
-        "narHash": "sha256-e93MGQ0h25Z3+E/h9eU3sCVYGCffdPZVl4RNUYZh7wA=",
+        "lastModified": 1796181404,
+        "narHash": "sha256-b5xkAIc2QCcfKdDHS+J1cZy/PDQmr8UemhIg5NthU8k=",
         "owner": "storytold",
         "repo": "figcraft",
-        "rev": "975c3057e62f61b4245db5f8aa9832798822161d",
+        "rev": "c7546e9e0ee05e937d089440c82c9569fb26e3e5",
         "type": "github"
       },
       "original": {
@@ -102,11 +102,11 @@
     "filmcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796126138,
-        "narHash": "sha256-7Vtmk+b4OJ5NOv2vcIQMiRnNleFqwE+j87O7c+hJ2DM=",
+        "lastModified": 1796168535,
+        "narHash": "sha256-Nr9OkR3oulsBZtPtAXB1RisK8zMCEkCiZIujLi8qbcQ=",
         "owner": "storytold",
         "repo": "filmcraft",
-        "rev": "58a0490fb337eef6948bc8128918f4e75c929eec",
+        "rev": "0b4de505f1ab8fe4f0629d5affd7d01cf638af5d",
         "type": "github"
       },
       "original": {
@@ -118,11 +118,11 @@
     "gridcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796120983,
-        "narHash": "sha256-ED4Eda+ejkvQBqkiG6tk6zX8j0welJbFSFVtE3QKOsk=",
+        "lastModified": 1796190622,
+        "narHash": "sha256-ZgYXD7sxl9jHaOK9HzZZOviVjV8B+otqXKOd4H5eso4=",
         "owner": "storytold",
         "repo": "gridcraft",
-        "rev": "226a5d3d2645959378f78c6501e10e6a74a93b05",
+        "rev": "a09cd4fa3008704ad677bdd7868e02a4a809b432",
         "type": "github"
       },
       "original": {
@@ -134,11 +134,11 @@
     "lightcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796121611,
-        "narHash": "sha256-7fYTA85ZKH4uHcZ9iUOKNuApFPmtobxjFCDUr0TkNm8=",
+        "lastModified": 1796168678,
+        "narHash": "sha256-yc/IR7/dBC2gWoRpkIrmtgtbznHIYQvmHuhl551Wm0U=",
         "owner": "storytold",
         "repo": "lightcraft",
-        "rev": "84b296e0d6ee01f47267dd9fd2f1c092c4633e53",
+        "rev": "c1f2cf664a54e6cf464e6eb5f0a7d19f84b1939f",
         "type": "github"
       },
       "original": {
@@ -150,11 +150,11 @@
     "materialcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795986981,
-        "narHash": "sha256-WGvLuCKlD5F9coeqQwgXSJiT3oZnaHsM9yMz20JSu5g=",
+        "lastModified": 1796167799,
+        "narHash": "sha256-qxI/xMMteiD6YrcfD95myRNequAsanN2UCCu0/GOarY=",
         "owner": "storytold",
         "repo": "materialcraft",
-        "rev": "010cfa4f885906e8b72529b0087921fece40c59f",
+        "rev": "41cdc4edb311366d5baf7e554cdc92d983b1e1b4",
         "type": "github"
       },
       "original": {
@@ -181,11 +181,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -214,11 +214,11 @@
     "pdfcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796118910,
-        "narHash": "sha256-bZoMM2g+cEmghvCK3ICtjt1Qjes+6fDV5Zm3x6KybiU=",
+        "lastModified": 1796192425,
+        "narHash": "sha256-lxSnyQx2dT0+e2WJ2BpNNE6vmAO34GlIxhSr00+adig=",
         "owner": "storytold",
         "repo": "pdfcraft",
-        "rev": "4cf59f81c27132d1a270ca107d26c726b0323459",
+        "rev": "40e3766b66647568afabaa6edf12b3f51704d072",
         "type": "github"
       },
       "original": {
@@ -230,11 +230,11 @@
     "photocraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796138787,
-        "narHash": "sha256-1aUOf7GiPF0W9zn6SQIjVIdVZk7/2qISmZeAPnFzhO0=",
+        "lastModified": 1796192506,
+        "narHash": "sha256-Vrujd5pO/RgnDzAp6BZ3mNe8Inah1aU5+w9mpyyRBXE=",
         "owner": "storytold",
         "repo": "photocraft",
-        "rev": "3f695b66ffe90a757923d97e1659a4aae23f53ec",
+        "rev": "8e9f6f2725f7d8b49341d82e24e112967fadaf5c",
         "type": "github"
       },
       "original": {
@@ -294,11 +294,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796037704,
-        "narHash": "sha256-RPXxaeH+QYru3gHcECgrhECLiFpFBjnzrg+/bXbpNQQ=",
+        "lastModified": 1796151532,
+        "narHash": "sha256-63hPYv/hYH04y0RhFwlmJSgnT9QKLQ26Uza3GWH0x5U=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "b444040d9bdb292abbd223922d24d57f7ee8b7cd",
+        "rev": "5543c39be2dcdd4e126736a764789e7ed7af4f74",
         "type": "github"
       },
       "original": {
@@ -312,11 +312,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796161884,
-        "narHash": "sha256-3vPBZ4Jy95cGdvUtXHhulBNNSpe+3OnW3ScggFH0bOQ=",
+        "lastModified": 1796185662,
+        "narHash": "sha256-xgxXTXVnkejoc9ioxhzgT/FEjyrxEvMaBK2LXTl/x/E=",
         "owner": "tangency-labs",
         "repo": "solidcraft",
-        "rev": "9bbaeea7578e40783041364880e392a6b1b1f187",
+        "rev": "9d6001a173c875cbe5e36855e7671cdb0d4c7c93",
         "type": "github"
       },
       "original": {
@@ -344,11 +344,11 @@
     "texturecraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796162573,
-        "narHash": "sha256-GF1xEebDb90UcjX0GHpc2+5EXJrz301PU8SJjo/mi9M=",
+        "lastModified": 1796170669,
+        "narHash": "sha256-ky9j+NP43e0fSzdT9GbAZF8stl359skEtK3JGNpnTp4=",
         "owner": "storytold",
         "repo": "texturecraft",
-        "rev": "17b24f592609ae3cdcaa375424994ae72518f1a6",
+        "rev": "041ad62453c93760218dbab25342e022c971e9b7",
         "type": "github"
       },
       "original": {
@@ -360,11 +360,11 @@
     "vectorcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796163710,
-        "narHash": "sha256-6AGyPF4T19mBk+dbSDAsktj5oA7LlQQ8D5NzPER4GvY=",
+        "lastModified": 1796193111,
+        "narHash": "sha256-uxHXB06QGPIi4BSmmpyFfJU4vJ/4nnALiIT18KCDVWU=",
         "owner": "storytold",
         "repo": "vectorcraft",
-        "rev": "f05e30191acffb106b93041b911aef14bf088be9",
+        "rev": "9cfa3f1d134a15fbdfcebb84518f730054c3ec7d",
         "type": "github"
       },
       "original": {
@@ -376,11 +376,11 @@
     "wordcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796147344,
-        "narHash": "sha256-hgzB07KTzY3SgwIX1efVYPlxAtcHaujnB0VigtWFR30=",
+        "lastModified": 1796192462,
+        "narHash": "sha256-U9gUobbx+CRyUtME+JgFYk2G6jpzkf+4OpyGpy0J8qQ=",
         "owner": "storytold",
         "repo": "wordcraft",
-        "rev": "8b5bfa78bf52ebea7531f35d0d7b42fcae3f03fe",
+        "rev": "c5375d8186f976e11c4091b0a2f5f1a957e7ad87",
         "type": "github"
       },
       "original": {

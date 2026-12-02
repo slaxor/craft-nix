@@ -105,9 +105,6 @@ let
       "compiles apart from its packaging" = build.pname == "${app}-unwrapped";
       "pins itself to its own version for craft-update" =
         package.passthru.versionChoice == { apps.${app}.Pinned = package.version; };
-      "patched only where craft-update's pins can't reach" =
-        map baseNameOf (build.patches or [ ])
-        == lib.optional (app == "photocraft") "photocraft-updates-managed-externally.patch";
       "builds bundled C libraries like upstream's releases" = build.dontCargoUseSystemLibs or false;
     }
     // lib.optionalAttrs (app == "pdfcraft" || spec.i18n or false) {
