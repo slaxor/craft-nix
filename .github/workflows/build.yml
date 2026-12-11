@@ -38,6 +38,12 @@ jobs:
         app: ${{ fromJSON(needs.check.outputs.apps) }}
     steps:
       - uses: jlumbroso/free-disk-space@main
+      - name: Swap, so the biggest builds don't run the runner out of memory
+        run: |
+          sudo fallocate -l 16G /mnt/craft-swap
+          sudo chmod 600 /mnt/craft-swap
+          sudo mkswap /mnt/craft-swap > /dev/null
+          sudo swapon /mnt/craft-swap
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}

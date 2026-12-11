@@ -35,19 +35,28 @@ let
   gitSources = lib.imap0 (
     i: source:
     let
-      parts = builtins.match ''git\+([^?#]+)(\?(rev|tag|branch)=([^#]*))?#.*'' source;
+      parts = builtins.match ''git\+([^?#]+)(\?(rev|tag|branch)=([^#]*))?#(.*)'' source;
+      url = builtins.elemAt parts 0;
       reference = builtins.elemAt parts 2;
     in
     {
       dir = "git-${toString i}";
-      url = builtins.head parts;
+      inherit url;
       pin = lib.optionalString (reference != null) ''
         ${reference} = "${builtins.replaceStrings [ "%2F" ] [ "/" ] (builtins.elemAt parts 3)}"'';
+      repo = builtins.fetchGit {
+        inherit url;
+        rev = builtins.elemAt parts 4;
+        allRefs = true;
+        submodules = true;
+      };
       vendored = vendor (builtins.filter (p: p.source == source) fetched);
     }
   ) (lib.unique (map (p: p.source) (builtins.filter isGit fetched)));
 
-  sourceConfig = g: ''
+  layOut = g: ''
+    dir=$(sh ${./vendor-git-source.sh} ${g.repo} ${g.vendored} $out/${g.dir})
+    cat >> $out/.cargo/config.toml <<EOF
 
     [source.${g.dir}]
     git = "${g.url}"
@@ -55,25 +64,24 @@ let
     replace-with = "vendored-${g.dir}"
 
     [source.vendored-${g.dir}]
-    directory = "@vendor@/${g.dir}"
+    directory = "@vendor@/${g.dir}/$dir"
+    EOF
   '';
 in
 runCommand "cargo-vendor-${builtins.substring 0 12 (builtins.hashFile "sha256" lockFile)}"
   {
     passthru = { inherit lockFile; };
-    config = ''
-      [source.crates-io]
-      replace-with = "vendored-registry"
-
-      [source.vendored-registry]
-      directory = "@vendor@/registry"
-    ''
-    + lib.concatMapStrings sourceConfig gitSources;
   }
   ''
     mkdir -p $out/.cargo
     ln -s ${lockFile} $out/Cargo.lock
     ln -s ${registry} $out/registry
-    ${lib.concatMapStrings (g: "ln -s ${g.vendored} $out/${g.dir}\n") gitSources}
-    printf '%s' "$config" > $out/.cargo/config.toml
+    cat > $out/.cargo/config.toml <<EOF
+    [source.crates-io]
+    replace-with = "vendored-registry"
+
+    [source.vendored-registry]
+    directory = "@vendor@/registry"
+    EOF
+    ${lib.concatMapStrings layOut gitSources}
   ''

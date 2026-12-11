@@ -4,7 +4,7 @@
 Nix packages and Home Manager modules for the [storytold](https://github.com/storytold) *Craft apps,
 built from upstream's source for x86_64-linux and aarch64-linux.
 
-Upstream isn't forked or patched (one line for PhotoCraft aside). Each app is a `flake = false`
+Upstream isn't forked or patched (one line for FieldCraft aside). Each storytold app is a `flake = false`
 input, and the apps never check for updates themselves, because updates come from Nix (see
 [Updates](#updates)).
 
@@ -180,13 +180,10 @@ when someone keeps an app on a chosen version. An app listed there checks for no
 start nor through **Help › Check for Updates**, which then says the app "follows the version chosen
 in the launcher". The packages use that: each app's wrapper sets `CRAFT_VERSIONS_FILE` to a file in
 the Nix store that pins the app to its own version, `{"apps":{"pdfcraft":{"Pinned":"0.18.1"}}}`.
-The source stays as upstream wrote it, so an upstream change can't break a patch.
+The source stays as upstream wrote it, so an upstream change can't break a patch: none of the
+storytold apps is patched.
 
 The wrapper only sets a default: `CRAFT_VERSIONS_FILE` from your environment wins.
-
-**PhotoCraft** is the exception: it asks GitHub through its own service, past the updater, so its
-package carries one line (`patches/photocraft-updates-managed-externally.patch`): built with
-`PHOTOCRAFT_UPDATES_MANAGED_EXTERNALLY` set, it has no update service at all.
 
 ### Network use
 
@@ -266,23 +263,17 @@ libraries). pdfcraft has its own `nix/pdfcraft.nix` for its OCR models; every ot
 `nix/generic-app.nix`. Adding an app takes an input `<app>-src` in `flake.nix`, an entry in
 `nix/apps.nix`, and the app's name in `just update-apps`. Check first that its update check goes
 through craft-update's `Updater` (as `check_at_start`/`check_now`); one that calls
-`check_for_update` directly, like PhotoCraft, needs a patch in `patches/`.
-
-**PhotoCraft's patch no longer applies:** upstream changed the line that sets `check_updates` in
-`apps/photocraft/src/services.rs`. Make the same change on the current source and regenerate it:
-
-```sh
-git clone https://github.com/storytold/photocraft && cd photocraft
-$EDITOR apps/photocraft/src/services.rs   # check_updates: option_env!(…).is_none().then(…)
-PHOTOCRAFT_UPDATES_MANAGED_EXTERNALLY=1 cargo check -p photocraft
-git diff > ../craft-nix/patches/photocraft-updates-managed-externally.patch
-```
+`check_for_update` directly would need a patch in `patches/<app>-updates-managed-externally.patch`,
+which `nix/craft-app.nix` picks up by its name.
 
 **Vendoring** needs no hashes either. `nix/vendor-cargo-lock.nix` reads `Cargo.lock`, fetches
 registry crates by the checksums in it and git crates with `builtins.fetchGit` at the locked commit,
-and gives every git source its own vendor directory. That last part matters: a lock can hold one
-crate at the same version from several git revisions (craft-libs pinned twice), which nixpkgs'
-`importCargoLock` can't put into one directory.
+and gives every git source its own vendor directory: a lock can hold one crate at the same version
+from several git revisions (craft-libs pinned twice), which nixpkgs' `importCargoLock` can't put into
+one directory. `nix/vendor-git-source.sh` then places each git source's crates at their paths
+inside a mirror of their repository, because some reach outside their own directory, as they can
+when cargo builds them from a git checkout: `harfbuzz-subset-sys` compiles `../../src`, SolidCraft's
+engine reads `../look`.
 
 **craft-i18n and craft-fonts** need no upkeep: both are fetched with `builtins.fetchGit` at the
 revision the app pins (`craft-i18n.rev`, `craft-fonts-ref` in `release.yml`). A git revision already

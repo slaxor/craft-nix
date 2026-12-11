@@ -67,15 +67,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Hold back: $held" flake.lock
-      - name: Every app is in the cache
+      - id: uncached
+        name: Which held-back apps the cache lacks
         run: |
-          for app in $(echo "$APPS" | jq -r '.[]'); do
-            nix path-info --store https://slaxor.cachix.org "$(nix eval --raw .#"$app".outPath)" > /dev/null
-          done
+          uncached=$(for app in ${{ steps.hold.outputs.held }}; do
+            nix path-info --store https://slaxor.cachix.org "$(nix eval --raw .#"$app".outPath)" > /dev/null || echo "$app"
+          done | tr '\n' ' ')
+          echo "uncached=${uncached% }" >> "$GITHUB_OUTPUT"
       - run: git push origin HEAD:master
       - if: steps.hold.outputs.held != ''
         name: Warn about held-back apps
+        env:
+          HELD: ${{ steps.hold.outputs.held }}
+          UNCACHED: ${{ steps.uncached.outputs.uncached }}
         run: |
-          echo "::warning title=Held back::${{ steps.hold.outputs.held }} failed to build and stay on their previous revision"
-          printf '### Held back\n\n%s failed to build and stay on their previous revision; everything else was updated.\n\nHow often each app was held back: `just troublemakers`\n' "${{ steps.hold.outputs.held }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Held back::$HELD failed to build and stay on their previous revision"
+          {
+            printf '### Held back\n\n%s failed to build and stay on their previous revision; everything else was updated.\n' "$HELD"
+            [ -z "$UNCACHED" ] || printf '\nNot in the cache, so a machine updating now compiles them itself: %s\n' "$UNCACHED"
+            printf '\nHow often each app was held back: `just troublemakers`\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ -z "$UNCACHED" ] || echo "::warning title=Not in the cache::$UNCACHED"
           exit 1
