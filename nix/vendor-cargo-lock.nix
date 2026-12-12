@@ -55,7 +55,7 @@ let
   ) (lib.unique (map (p: p.source) (builtins.filter isGit fetched)));
 
   layOut = g: ''
-    dir=$(sh ${./vendor-git-source.sh} ${g.repo} ${g.vendored} $out/${g.dir})
+    dir=$(bash ${./vendor-git-source.sh} ${g.repo} ${g.vendored} $out/${g.dir})
     cat >> $out/.cargo/config.toml <<EOF
 
     [source.${g.dir}]

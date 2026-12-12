@@ -34,7 +34,10 @@ pkgs: {
   filmcraft = {
     displayName = "FilmCraft";
     description = "Edit video, color and sound";
-    buildInputs = [ pkgs.alsa-lib ];
+    buildInputs = [
+      pkgs.alsa-lib
+      pkgs.libxcb
+    ];
   };
   deckcraft = {
     displayName = "DeckCraft";
