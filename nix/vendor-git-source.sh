@@ -1,8 +1,9 @@
 # shellcheck shell=bash
 # Lays out one git source for cargo: its vendored crates sit at their paths inside a mirror of the
 # repository, so a crate reaching outside its directory (../../src, ../look, ../../Cargo.lock) finds
-# what it finds in the repository. Prints the directory, relative to the output, that cargo reads
-# as the source.
+# what it finds in the repository. Cargo reads one directory per source, so the crates in the
+# directory most of them share get their place in the mirror; the rest sit beside them under their
+# vendored names. Prints that directory, relative to the output.
 # usage: vendor-git-source.sh <repository> <vendored crates> <output>
 set -euo pipefail
 
@@ -29,6 +30,17 @@ link_all_but() {
   done
 }
 
+most_shared_parent() {
+  local path
+  while read -r path _; do
+    if [[ "${path}" == '?' ]]; then
+      echo .
+    else
+      dirname "${path}"
+    fi
+  done <<<"${1}" | sort | uniq -c | sort -k1,1nr -k2 | awk 'NR == 1 { print $2 }'
+}
+
 lay_out_flat() {
   local out=${1} path crate
   mkdir -p "${out}"
@@ -49,7 +61,11 @@ lay_out_mirrored() {
     mkdir -p "${out}/${level}"
   done
 
-  crate_dirs=$(while read -r path _; do basename "${path}"; done <<<"${crates}")
+  crate_dirs=$(while read -r path _; do
+    if [[ "$(dirname "${path}")" == "${parent}" ]]; then
+      basename "${path}"
+    fi
+  done <<<"${crates}")
   for entry in "${repo}/${level}"/* "${repo}/${level}"/.[!.]*; do
     [[ -e "${entry}" ]] || continue
     name=${entry##*/}
@@ -64,25 +80,28 @@ lay_out_mirrored() {
   done
 
   while read -r path crate; do
-    ln -s "${crate}" "${out}/${level}/$(basename "${path}")"
+    if [[ "$(dirname "${path}")" == "${parent}" ]]; then
+      ln -s "${crate}" "${out}/${level}/$(basename "${path}")"
+    else
+      ln -s "${crate}" "${out}/${level}/"
+    fi
   done <<<"${crates}"
   echo "${level}"
 }
 
 main() {
-  local repo=${1} vendored=${2} out=${3} crate crates paths parents path
+  local repo=${1} vendored=${2} out=${3} crate crates parent
   crates=$(for crate in "${vendored}"/*/; do
     crate=${crate%/}
     [[ -f "${crate}/Cargo.toml" ]] || continue
     printf '%s %s\n' "$(path_in_repo "${repo}" "$(package_name "${crate}/Cargo.toml")")" "${crate}"
   done)
-  paths=$(cut -d' ' -f1 <<<"${crates}")
-  parents=$(while read -r path; do dirname "${path}"; done <<<"${paths}" | sort -u)
+  parent=$(most_shared_parent "${crates}")
 
-  if [[ "$(wc -l <<<"${parents}")" -ne 1 ]] || grep -qxE '[.?]' <<<"${paths}"; then
+  if [[ "${parent}" == . ]]; then
     lay_out_flat "${out}" "${crates}"
   else
-    lay_out_mirrored "${repo}" "${out}" "${crates}" "${parents}"
+    lay_out_mirrored "${repo}" "${out}" "${crates}" "${parent}"
   fi
 }
 
