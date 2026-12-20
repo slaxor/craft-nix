@@ -312,11 +312,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797716588,
-        "narHash": "sha256-5fLKtnBIUBWEvFQmRd/axMf06jYEZ4H8mAp8nop8i78=",
+        "lastModified": 1797651798,
+        "narHash": "sha256-/ZRIxKMK473Xl7ijOGQ7X2Pd/B/XO/G9/TKOm1o2eKo=",
         "owner": "tangency-labs",
         "repo": "solidcraft",
-        "rev": "b08fd71a4b821e9bec22582c69c842670fba3367",
+        "rev": "2e34587e1c246dbce92b509ae07a7022344798c8",
         "type": "github"
       },
       "original": {
