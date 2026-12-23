@@ -134,11 +134,11 @@
     "lightcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798052066,
-        "narHash": "sha256-/vihD90yJDmbUtH7cBDvFPn6LAPbu5pQFMQlvWb4WH8=",
+        "lastModified": 1798017341,
+        "narHash": "sha256-qilZU019hmDhTSW27Jp0+O0/L5u7p25SSA70dv/sXyQ=",
         "owner": "storytold",
         "repo": "lightcraft",
-        "rev": "e2690b3e3b2ea9e62374c1d2d23edfe7aa10221e",
+        "rev": "a343b692afbc8be82fb5ef8d45337d5e126cab2f",
         "type": "github"
       },
       "original": {
