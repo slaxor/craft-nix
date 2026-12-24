@@ -214,11 +214,11 @@
     "pdfcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798070712,
-        "narHash": "sha256-w7q64Fj+LZgSHDynvpjVrNpQWTDi2Q6+uhA902A3/ac=",
+        "lastModified": 1798048593,
+        "narHash": "sha256-GMevXjL2xfBTKhlYNZCn7ughkxbn2KB4gxacuOkDJpg=",
         "owner": "storytold",
         "repo": "pdfcraft",
-        "rev": "fa0281a6c822e6812ece3543b5f94d8aca3e0c2d",
+        "rev": "360485646c3d0992a4edcc0038b4faa8e0f18a43",
         "type": "github"
       },
       "original": {
