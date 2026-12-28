@@ -328,11 +328,11 @@
     "soundcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798483160,
-        "narHash": "sha256-PP8whkN1Tuj+uV7+ElYgUAijrnexJU6PpJStasDe+Xg=",
+        "lastModified": 1798439461,
+        "narHash": "sha256-cajNKD/c8LlUrZhxNs4o4Zimo6w4OaO9JvdZTv6h83g=",
         "owner": "storytold",
         "repo": "soundcraft",
-        "rev": "efb44488dc7b01091df35f6a0c6b3fad67186ef2",
+        "rev": "c055a363285bf980fdd1bdd743d887bb83ce39b3",
         "type": "github"
       },
       "original": {
