@@ -360,11 +360,11 @@
     "vectorcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798548517,
-        "narHash": "sha256-ZbxCCLbt81m746o6MinfiJ+87Udy1xfB00SuLBh7WD4=",
+        "lastModified": 1798509517,
+        "narHash": "sha256-fB8arrg6I+cQZmfAWgidJrIl4Nip3Gp5yF1igpEr3bE=",
         "owner": "storytold",
         "repo": "vectorcraft",
-        "rev": "4254e9a10ba99b75452fdfdf55ef3d7a40662c77",
+        "rev": "cd7f3d200977f1828dda86393667085546a49491",
         "type": "github"
       },
       "original": {
