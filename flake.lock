@@ -70,11 +70,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798732670,
-        "narHash": "sha256-i9hsLVId4BTpus9H8VQS/AP7o7nrIe9qo5IIKETLzcQ=",
+        "lastModified": 1798423641,
+        "narHash": "sha256-HXXEo9QQOsXnK7RZ8K/3HjKS/hykV1VPUGl0O/yaIdE=",
         "owner": "tangency-labs",
         "repo": "fieldcraft",
-        "rev": "f849ffb0802f74674a9abe7d8d71219973f23208",
+        "rev": "816c23823f9033b697a283b21a0535a923a6a58e",
         "type": "github"
       },
       "original": {
@@ -328,11 +328,11 @@
     "soundcraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798734437,
-        "narHash": "sha256-k/mI1t13Eq63PJ5MXFWBf/GCx+J0u6PsnTZJ9T/rfVU=",
+        "lastModified": 1798697418,
+        "narHash": "sha256-H8rbOG9orI00WUjvq47pcuQ6cLVZT3KtBHlD//OnRro=",
         "owner": "storytold",
         "repo": "soundcraft",
-        "rev": "3dd3b0b6e7ac39711a956393f897d658b05a86d4",
+        "rev": "5e031b3a5bc6e4684032264fc34466abffa6d650",
         "type": "github"
       },
       "original": {
