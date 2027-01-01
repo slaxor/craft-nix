@@ -230,11 +230,11 @@
     "photocraft-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798792046,
-        "narHash": "sha256-Bn0p4m4nsD0zQbjah0Z0fxDscZIkSUtlHN/SctHZzX4=",
+        "lastModified": 1798765026,
+        "narHash": "sha256-MRufPYA+5uGRdFectfV8/B+OrVF3uBBBTtRCtBVs7VE=",
         "owner": "storytold",
         "repo": "photocraft",
-        "rev": "8b1f1312a2b53541a1de5a3fa513bd37de49ec39",
+        "rev": "d3357753a699e52b124516b0f9aed3948a97b810",
         "type": "github"
       },
       "original": {
