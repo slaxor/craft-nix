@@ -70,11 +70,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798743337,
-        "narHash": "sha256-HHRjrmaXJ3eFTcylT4Y7obAjmKmUH3vbP9SUo/nTh5M=",
+        "lastModified": 1798423641,
+        "narHash": "sha256-HXXEo9QQOsXnK7RZ8K/3HjKS/hykV1VPUGl0O/yaIdE=",
         "owner": "tangency-labs",
         "repo": "fieldcraft",
-        "rev": "24a0926a928849bde08e708a4ae86954a249a93c",
+        "rev": "816c23823f9033b697a283b21a0535a923a6a58e",
         "type": "github"
       },
       "original": {
